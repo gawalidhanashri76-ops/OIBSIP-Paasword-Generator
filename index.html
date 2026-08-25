@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SecurePass - Oasis Infobyte</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            background: linear-gradient(135deg, #24243e, #302b63, #0f0c29);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            color: white;
+        }
+        .container {
+            background: rgba(255,255,255,0.12);
+            backdrop-filter: blur(15px);
+            padding: 30px;
+            border-radius: 20px;
+            width: 90%;
+            max-width: 400px;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.4);
+        }
+        h1 { text-align: center; margin: 0; }
+        .subtitle { text-align: center; opacity: 0.7; font-size: 13px; margin-bottom: 20px; }
+        .password-box {
+            display: flex;
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            margin-bottom: 10px;
+        }
+        .password-box input {
+            flex: 1;
+            border: none;
+            padding: 16px;
+            font-size: 16px;
+            font-weight: bold;
+            outline: none;
+            color: #333;
+        }
+        #copyBtn {
+            border: none;
+            background: #6c5ce7;
+            color: white;
+            padding: 0 22px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+        #strength { font-size: 13px; margin-bottom: 20px; font-weight: bold; }
+        .setting { margin: 12px 0; font-size: 15px; }
+        input[type="range"] { width: 100%; accent-color: #6c5ce7; }
+        #generateBtn {
+            width: 100%;
+            padding: 15px;
+            border: none;
+            border-radius: 12px;
+            background: #6c5ce7;
+            color: white;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 15px;
+        }
+        #generateBtn:hover { background: #a29bfe; }
+        .footer { text-align: center; font-size: 11px; opacity: 0.4; margin-top: 20px; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>SecurePass</h1>
+        <p class="subtitle">Oasis Infobyte - Level 1 Task 1</p>
+        
+        <div class="password-box">
+            <input type="text" id="password" readonly placeholder="Click Generate">
+            <button id="copyBtn">Copy</button>
+        </div>
+        <div id="strength">Strength: -</div>
+
+        <div class="settings">
+            <div class="setting">
+                <label>Password Length: <span id="lengthVal">12</span></label>
+                <input type="range" id="length" min="4" max="30" value="12">
+            </div>
+            <div class="setting"><label><input type="checkbox" id="uppercase" checked> Include Uppercase (A-Z)</label></div>
+            <div class="setting"><label><input type="checkbox" id="lowercase" checked> Include Lowercase (a-z)</label></div>
+            <div class="setting"><label><input type="checkbox" id="numbers" checked> Include Numbers (0-9)</label></div>
+            <div class="setting"><label><input type="checkbox" id="symbols" checked> Include Symbols (@#$%)</label></div>
+        </div>
+
+        <button id="generateBtn">Generate Strong Password</button>
+        <p class="footer">Developed by Dhanshri| OIBSIP Internship</p>
+    </div>
+
+    <script>
+        const passInput = document.getElementById('password');
+        const lengthSlider = document.getElementById('length');
+        const lengthVal = document.getElementById('lengthVal');
+        const strengthDiv = document.getElementById('strength');
+
+        lengthSlider.addEventListener('input', () => {
+            lengthVal.textContent = lengthSlider.value;
+        });
+
+        document.getElementById('generateBtn').addEventListener('click', () => {
+            const len = lengthSlider.value;
+            const hasUpper = document.getElementById('uppercase').checked;
+            const hasLower = document.getElementById('lowercase').checked;
+            const hasNum = document.getElementById('numbers').checked;
+            const hasSym = document.getElementById('symbols').checked;
+            
+            let chars = "";
+            if(hasUpper) chars += "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+            if(hasLower) chars += "abcdefghijklmnopqrstuvwxyz";
+            if(hasNum) chars += "0123456789";
+            if(hasSym) chars += "!@#$%^&*()_+-=[]{}|;:,.<>?";
+
+            if(chars === "") {
+                alert("Kiman ek option select kar!");
+                return;
+            }
+
+            let password = "";
+            for(let i=0; i<len; i++) {
+                password += chars.charAt(Math.floor(Math.random() * chars.length));
+            }
+            
+            passInput.value = password;
+            
+            if(len < 8) strengthDiv.textContent = "Strength: Weak 🔴";
+            else if(len < 14) strengthDiv.textContent = "Strength: Medium 🟡";
+            else strengthDiv.textContent = "Strength: Very Strong 🟢";
+        });
+
+        document.getElementById('copyBtn').addEventListener('click', () => {
+            if(!passInput.value) return;
+            navigator.clipboard.writeText(passInput.value);
+            const btn = document.getElementById('copyBtn');
+            btn.innerText = "Copied!";
+            setTimeout(()=> btn.innerText = "Copy", 1500);
+        });
+    </script>
+</body>
+</html>
